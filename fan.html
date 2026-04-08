@@ -3,18 +3,89 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Document</title>
+    <title>fan-on-off</title>
     <style>
-    
+      .FanBox {
+        width: 300px;
+        height: 300px;
+        background-image: url("img/fan-blades-png.png");
+        background-repeat: no-repeat;
+        background-size: cover;
+        margin: 100px auto;
+        animation-name:fan;
+        animation-duration:3s;
+        animation-timing-function:linear;
+        animation-iteration-count:infinite;
+        animation-play-state: paused;
+        
+      }
+      @keyframes fan {
+        from {
+          transform: rotate(0deg);
+        }
+        to {
+          transform: rotate(359deg);
+        }
+      }
+      .b2 {
+       border: 1px;
+       border-color: black;
+       border-style: solid;
+       border-radius: 20px;
+
+      }
     </style>
     <script>
+function x(elim) {
+  return document.querySelector(elim);
+}
 
+      //1. functin defination
+      function stopfan(s) {
+        //s is a parameter/argument
+        //function body
+        //alert("ok1");
+        document.getElementById("fanboxx").style.animationPlayState="paused";
+        //function may return someting
+      }
+      //1.function defination
+      function startfan(speed) 
+      {
+       if(speed==1)
+       {
+        //alert("1");
+        x("#fanboxx").style.animationPlayState="running";
+        x("#fanboxx").style.animationDuration="3s";
+       }
+       else if(speed==2)
+       {
+        //alert("2");
+        x("#fanboxx").style.animationPlayState="running";
+        x("#fanboxx").style.animationDuration="1s";
+       }
+       else
+       {
+        //alert("3");
+        //object.member /
+        //object.method()
+        x('[data-rahul="myfanbox"]').style.animationPlayState="running";
+        x('[data-rahul="myfanbox"]').style.animationDuration="0.1s";
+       }
+      
+      }
     </script>
   </head>
   <body>
+    <div class="FanBox" id="fanboxx" data-rahul="myfanbox"></div>
+    <div class="button" style="text-align: center">
+      <button class="b2" onclick="stopfan('ok1')">stop</button>
+      <!--stopfan function calling
+      with argument 'ok1'.-->
+      <button onclick="startfan(1)">1</button>
+      <button onclick="startfan(2)">2</button>
+      <button onclick="startfan(3)">3</button>
+    </div>
 
-    <script>
-
-    </script>
+    <script></script>
   </body>
 </html>

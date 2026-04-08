@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <style>
+    body {
+      background-color: #1d1d1d;
+    }
+    .myspan {
+      
+      font-size: 6em;
+      font-family: Arial, Helvetica, sans-serif;
+      font-weight:900;
+      color:#fff;
+      padding-left: 450px;
+      display: block;
+      padding-top: 200px;
+      clear: both;
+
+    }
+    .myspan :first-child {
+      color: rgba(145, 17, 17, 0.751);
+      text-shadow: 5px 1px 0px #05fdd8;
+    }
+    .myspan > span:not(.myspan > span:first-child):hover {
+      
+      color: #00fcd685;
+       
+    }
+    .myspan span{
+      float: left;
+      transition: all 1s linear;
+    }
+    .myspan > span:not(.myspan > span:first-child):hover {
+      animation-name: jiggale;
+      animation-timing-function: ease-in-out;
+      animation-iteration-count: 1;
+      animation-play-state: running;
+      animation-duration: 1s;
+    }
+    .myimg {
+      position: fixed;
+      top: 60px;
+      right: 0px;
+      width: 100px;
+    }
+    @keyframes jiggale {
+      0% {
+        transform: scale(1,1);
+      }
+      25% {
+        transform: scale(1,0.8);
+      }
+      50% {
+        transform: scale(1,1.2);
+      }
+      75% {
+        transform: scale(1,0.8);
+      }
+      100% {
+        transform: scale(1,1);
+      }
+    }
+    .myForm table{
+      position: relative;
+      bottom: 0px;
+      left: 300px;
+      width: 50%;
+      margin-top: ;
+      
+    
+    }
+    .myForm input:not([type="submit"]), .myForm textarea {
+      width: 100%;
+     
+      border:none;
+      height:50px;
+     
+      background-color: #2b2b2b;
+       padding-left: 10px;
+    }
+    .myForm input:focus {
+      outline: none;
+      background-color: #3b3b3b;
+
+    }
+    input {
+      color: #fff;
+    }
+    input::placeholder, textarea::placeholder {
+      color: #fff;
+    }
+    span.err {
+      color: red;
+    }
+
+    </style>
+</head>
+<body>
+  <img class="myimg" src="img/awwwards_honorable_black_right@2x-min.png">
+  <span class="myspan">
+    <span>R</span>
+    <span>a</span>
+      <span>h</span>
+      <span>u</span>
+      <span>l</span>
+    </span>
+  <form class="myForm" onsubmit=" return mySubmit()" >
+  <table cellspacing="5px" cellpadding="5px"> >
+    <tr>
+      <td>
+          <input type="text" name="Fname" placeholder="First Name">
+          <span class="err err_Fname"></span>
+      </td>
+      <td>
+          <input data-eemm="email" name="email" placeholder="Email Address">
+          <span class="err err_email"></span>
+      </td>
+    </tr>
+    <tr>
+      <td colspan="2">
+
+        <input type="text" name="subject" placeholder="Subject" id="subject">
+        <span class="err err_subject"></span>
+      </td>
+      
+    </tr>
+    <tr>  
+      <td colspan="2">
+        <textarea name="message" placeholder="Your Message"></textarea>
+      </td>
+    </tr>
+    <tr>
+      <td colspan="2">
+        <input type="submit" value="send message ->" style="float:right;">
+      </td>
+     </tr>
+    
+  </form>
+  
+  <script>
+    //function defination for form submission
+    function mySubmit() {
+      let name = document.querySelector('input[name="Fname"]').value;
+      let email = document.querySelector('[data-eemm="email"]').value;
+      let subject = document.getElementById('subject').value;
+
+      alert(`Name: ${name}\nEmail: ${email}\nSubject: ${subject}`);
+    
+    
+   
+    if(name === "" ) {
+      document.querySelector('.err_Fname').innerHTML = "Please enter your name" ;}
+      if(email === "") {
+      document.querySelector('.err_email').innerHTML = "Please enter your email" ;}
+      if(subject === "") {
+      document.querySelector('.err_subject').innerHTML = "Please enter a subject" ;}
+      return false;
+    }
+    
+  </script>
+  
+     
+      
+    
+</body>
+</html>
